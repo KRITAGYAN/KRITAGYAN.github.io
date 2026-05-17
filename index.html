@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kritagya — Automotive Engineer </title>
+<meta name="description" content="Portfolio of Kritagya — Mechanical Engineer specialising in functional safety, ADAS, vehicle dynamics, simulation, and control systems.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ══════════════════════════════════════════
+   TOKENS
+══════════════════════════════════════════ */
+:root {
+  --bg:        #0b0c0e;
+  --bg2:       #111316;
+  --bg3:       #181a1e;
+  --line:      #202328;
+  --line2:     #2a2d34;
+  --dim:       #4a5060;
+  --mid:       #8892a0;
+  --text:      #c8d0dc;
+  --bright:    #eef1f6;
+  --gold:      #c9a84c;
+  --gold-dim:  #6b5520;
+  --teal:      #3ecfcf;
+  --teal-dim:  #1a5555;
+  --red:       #e05252;
+  --green:     #52b788;
+  --tag-bg:    rgba(255,255,255,0.04);
+}
+
+/* ══════════════════════════════════════════
+   RESET & BASE
+══════════════════════════════════════════ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── Custom cursor ── */
+.cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s ease, opacity 0.2s;
+  mix-blend-mode: screen;
+}
+.cursor-ring {
+  position: fixed;
+  width: 32px; height: 32px;
+  border: 1px solid rgba(201,168,76,0.4);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: transform 0.18s ease, width 0.2s, height 0.2s;
+}
+body:has(a:hover) .cursor-ring,
+body:has(button:hover) .cursor-ring {
+  width: 48px; height: 48px;
+}
+
+/* ── Noise overlay ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* ══════════════════════════════════════════
+   NAV
+══════════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 56px;
+  background: rgba(11,12,14,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  z-index: 500;
+}
+.nav-logo {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dim);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 64px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated grid background */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridScroll 20s linear infinite;
+}
+@keyframes gridScroll {
+  from { background-position: 0 0; }
+  to   { background-position: 60px 60px; }
+}
+
+/* Gradient vignette */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 100%, transparent, var(--bg) 70%),
+              linear-gradient(to bottom, var(--bg) 0%, transparent 30%);
+  pointer-events: none;
+}
+
+.hero-content { position: relative; z-index: 2; max-width: 900px; }
+
+.hero-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.6s 0.2s forwards;
+}
+
+.hero-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(56px, 9vw, 112px);
+  line-height: 0.92;
+  color: var(--bright);
+  letter-spacing: -0.02em;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.35s forwards;
+}
+.hero-name em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-desc {
+  font-size: 17px;
+  color: var(--mid);
+  max-width: 560px;
+  line-height: 1.8;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.5s forwards;
+}
+
+.hero-pills {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.65s forwards;
+}
+.hero-pill {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border: 1px solid var(--line2);
+  color: var(--dim);
+  border-radius: 2px;
+}
+.hero-pill.active {
+  border-color: var(--gold-dim);
+  color: var(--gold);
+  background: rgba(201,168,76,0.06);
+}
+
+.hero-cta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.8s forwards;
+}
+.btn-primary {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 13px 28px;
+  background: var(--gold);
+  color: var(--bg);
+  border: none;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s, transform 0.15s;
+  display: inline-block;
+}
+.btn-primary:hover { background: #e0be6c; transform: translateY(-1px); }
+.btn-ghost {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 13px 28px;
+  background: transparent;
+  color: var(--mid);
+  border: 1px solid var(--line2);
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+  display: inline-block;
+}
+.btn-ghost:hover { border-color: var(--mid); color: var(--bright); }
+
+/* Scroll indicator */
+.scroll-hint {
+  position: absolute;
+  bottom: 32px; right: 64px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--dim);
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  animation: fadeUp 0.7s 1.1s forwards;
+}
+.scroll-hint::before {
+  content: '';
+  width: 1px; height: 48px;
+  background: linear-gradient(to bottom, transparent, var(--dim));
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════════
+   SECTION WRAPPER
+══════════════════════════════════════════ */
+section {
+  padding: 96px 64px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.section-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(32px, 4vw, 48px);
+  color: var(--bright);
+  line-height: 1.1;
+  margin-bottom: 48px;
+  letter-spacing: -0.01em;
+}
+
+/* ══════════════════════════════════════════
+   SKILLS BAR
+══════════════════════════════════════════ */
+.skills-section {
+  background: var(--bg2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 48px 64px;
+  overflow: hidden;
+}
+.skills-track {
+  display: flex;
+  gap: 48px;
+  animation: marquee 30s linear infinite;
+  white-space: nowrap;
+}
+.skills-track:hover { animation-play-state: paused; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.skill-chip {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dim);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.skill-chip::before {
+  content: '◆';
+  color: var(--gold);
+  font-size: 6px;
+}
+
+/* ══════════════════════════════════════════
+   ABOUT
+══════════════════════════════════════════ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.about-text p {
+  color: var(--mid);
+  font-size: 16px;
+  line-height: 1.85;
+  margin-bottom: 18px;
+}
+.about-text p strong { color: var(--text); font-weight: 600; }
+.about-text p em { color: var(--gold); font-style: normal; }
+
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  height: fit-content;
+}
+.stat-box {
+  background: var(--bg2);
+  padding: 28px 24px;
+  transition: background 0.2s;
+}
+.stat-box:hover { background: var(--bg3); }
+.stat-val {
+  font-family: 'DM Serif Display', serif;
+  font-size: 40px;
+  color: var(--bright);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-val span { color: var(--gold); }
+.stat-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* ══════════════════════════════════════════
+   PROJECTS
+══════════════════════════════════════════ */
+#projects {
+  padding-top: 0;
+  border-top: 1px solid var(--line);
+}
+.projects-header {
+  padding: 80px 64px 0;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Filter bar */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+.filter-btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  background: none;
+  border: 1px solid var(--line2);
+  color: var(--dim);
+  cursor: none;
+  transition: all 0.15s;
+  border-radius: 2px;
+}
+.filter-btn:hover { border-color: var(--mid); color: var(--mid); }
+.filter-btn.active { border-color: var(--gold-dim); color: var(--gold); background: rgba(201,168,76,0.06); }
+
+/* Projects grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 2px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  padding: 0 64px 96px;
+  max-width: 1280px;
+  margin: 0 auto;
+  background-clip: content-box;
+}
+/* outer border */
+.projects-grid-wrap {
+  background: var(--line);
+  border-top: 1px solid var(--line);
+  padding: 2px;
+}
+
+/* Project card */
+.project-card {
+  background: var(--bg);
+  padding: 32px 30px 28px;
+  position: relative;
+  transition: background 0.2s;
+  display: flex;
+  flex-direction: column;
+  cursor: none;
+}
+.project-card:hover { background: var(--bg2); }
+.project-card.hidden { display: none; }
+
+/* Status dot */
+.card-status {
+  position: absolute;
+  top: 28px; right: 28px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.status-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+}
+.status-dot.active { background: var(--green); box-shadow: 0 0 8px var(--green); animation: pulse 2s infinite; }
+.status-dot.planned { background: var(--gold); }
+.status-dot.complete { background: var(--teal); }
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.card-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--dim);
+  letter-spacing: 0.15em;
+  margin-bottom: 16px;
+}
+.card-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  color: var(--bright);
+  line-height: 1.2;
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+}
+.card-desc {
+  font-size: 13px;
+  color: var(--mid);
+  line-height: 1.75;
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+.card-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  padding: 3px 8px;
+  background: var(--tag-bg);
+  border: 1px solid var(--line2);
+  color: var(--dim);
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+.card-tag.highlight { border-color: var(--gold-dim); color: var(--gold); }
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.card-links { display: flex; gap: 12px; }
+.card-link {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+  text-decoration: none;
+  transition: color 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.card-link:hover { color: var(--gold); }
+.card-link svg { width: 12px; height: 12px; }
+.card-domain {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: var(--dim);
+  letter-spacing: 0.1em;
+}
+
+/* Coming soon card */
+.card-coming {
+  background: var(--bg);
+  border: 1px dashed var(--line2);
+  padding: 32px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+  text-align: center;
+  opacity: 0.5;
+}
+.card-coming-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-top: 16px;
+}
+
+/* ══════════════════════════════════════════
+   TOOLS / STACK
+══════════════════════════════════════════ */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 2px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.stack-item {
+  background: var(--bg2);
+  padding: 24px 22px;
+  transition: background 0.15s;
+}
+.stack-item:hover { background: var(--bg3); }
+.stack-icon {
+  font-family: 'DM Mono', monospace;
+  font-size: 22px;
+  margin-bottom: 10px;
+  line-height: 1;
+}
+.stack-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.stack-role {
+  font-size: 12px;
+  color: var(--dim);
+  line-height: 1.5;
+}
+
+/* ══════════════════════════════════════════
+   CONTACT
+══════════════════════════════════════════ */
+.contact-section {
+  background: var(--bg2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 80px 64px;
+  text-align: center;
+}
+.contact-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(40px, 6vw, 72px);
+  color: var(--bright);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.contact-title em { color: var(--gold); font-style: italic; }
+.contact-sub {
+  font-size: 15px;
+  color: var(--mid);
+  margin-bottom: 36px;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+footer {
+  padding: 28px 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+.footer-copy {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--dim);
+  letter-spacing: 0.1em;
+}
+.footer-right {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--dim);
+  letter-spacing: 0.1em;
+}
+
+/* ══════════════════════════════════════════
+   DIVIDER
+══════════════════════════════════════════ */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line2), transparent);
+  margin: 0 64px;
+}
+
+/* ══════════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .hero { padding: 0 24px 64px; }
+  .scroll-hint { display: none; }
+  section { padding: 64px 24px; }
+  .skills-section { padding: 32px 24px; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .projects-header { padding: 64px 24px 0; }
+  .projects-grid { padding: 0 24px 64px; }
+  .stack-grid { grid-template-columns: 1fr 1fr; }
+  .contact-section { padding: 64px 24px; }
+  footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav>
+  <a href="#" class="nav-logo">K. Nagar</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<div class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-label">Automotive Engineer</div>
+    <h1 class="hero-name">Kritagya<br><em>Nagar</em></h1>
+    <p class="hero-desc">
+      Building rigorous simulation models across Transmission, vehicle dynamics, control systems, and multi-body mechanics — from first principles to industry-grade toolchains.
+    </p>
+    <div class="hero-pills">
+      <span class="hero-pill active">Vehicle Dynamics</span>
+      <span class="hero-pill active">Adams/Car</span>
+      <span class="hero-pill active">MATLAB / Simulink</span>
+      <span class="hero-pill active">Python</span>
+      <span class="hero-pill">Control Systems</span>
+      <span class="hero-pill">Suspension Engineering</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="mailto:your@email.com" class="btn-ghost">Get In Touch</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</div>
+
+<!-- ══════════════ SKILLS MARQUEE ══════════════ -->
+<div class="skills-section">
+  <div class="skills-track">
+    <!-- duplicated for seamless loop -->
+    <span class="skill-chip">Adams/Car</span>
+    <span class="skill-chip">MATLAB</span>
+    <span class="skill-chip">Simulink</span>
+    <span class="skill-chip">Python</span>
+    <span class="skill-chip">Vehicle Dynamics</span>
+    <span class="skill-chip">Suspension K&C</span>
+    <span class="skill-chip">LQR Control</span>
+    <span class="skill-chip">Kalman Filter</span>
+    <span class="skill-chip">H-Infinity</span>
+    <span class="skill-chip">MPC</span>
+    <span class="skill-chip">Pacejka Tyre Model</span>
+    <span class="skill-chip">FEA</span>
+    <span class="skill-chip">ISO 8608</span>
+    <span class="skill-chip">SolidWorks</span>
+    <span class="skill-chip">NumPy / SciPy</span>
+    <span class="skill-chip">Git</span>
+    <!-- duplicate -->
+    <span class="skill-chip">Adams/Car</span>
+    <span class="skill-chip">MATLAB</span>
+    <span class="skill-chip">Simulink</span>
+    <span class="skill-chip">Python</span>
+    <span class="skill-chip">Vehicle Dynamics</span>
+    <span class="skill-chip">Suspension K&C</span>
+    <span class="skill-chip">LQR Control</span>
+    <span class="skill-chip">Kalman Filter</span>
+    <span class="skill-chip">H-Infinity</span>
+    <span class="skill-chip">MPC</span>
+    <span class="skill-chip">Pacejka Tyre Model</span>
+    <span class="skill-chip">FEA</span>
+    <span class="skill-chip">ISO 8608</span>
+    <span class="skill-chip">SolidWorks</span>
+    <span class="skill-chip">NumPy / SciPy</span>
+    <span class="skill-chip">Git</span>
+  </div>
+</div>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<section id="about">
+  <div class="section-eyebrow">About</div>
+  <div class="section-title">Automotive engineer<br>who speaks simulation.</div>
+
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>
+        I am a <strong>Automotive engineer </strong> with a focused interest in <em>functional safety,ADAS,vehicle dynamics and simulation</em>. My work sits at the intersection of classical engineering mechanics and modern computational tools — building models that are not just accurate, but explainable.
+      </p>
+      <p>
+        My primary toolkit spans <strong>MATLAB/Simulink</strong> for control and system-level modelling, <strong>Adams/Car</strong> for multi-body suspension kinematics and compliance analysis, and <strong>Python</strong> for open, reproducible scientific computation.
+      </p>
+      <p>
+        Every project I build starts from <em>first principles</em> — deriving equations of motion before touching a solver — and ends with quantified, comparable results against engineering standards like ISO 2631 and ISO 8608.
+      </p>
+      <p>
+        I am actively building a portfolio of simulation projects and am looking for roles in <strong>functional safety,ADAS, vehicle dynamics, suspension development, or transmission simulation</strong>.
+      </p>
+    </div>
+
+    <div class="about-stats">
+      <div class="stat-box">
+        <div class="stat-val">9<span>+</span></div>
+        <div class="stat-label">Simulation modules in active suspension project</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">3<span>+</span></div>
+        <div class="stat-label">Simulation environments (MATLAB, Adams, Python)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">7<span>+</span></div>
+        <div class="stat-label">Control strategies benchmarked (LQR to MPC)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">∞</div>
+        <div class="stat-label">Projects planned — this portfolio grows continuously</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════ PROJECTS ══════════════ -->
+<div id="projects">
+  <div class="projects-header">
+    <div class="section-eyebrow">Projects</div>
+    <div class="section-title">Simulation work.</div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+      <button class="filter-btn" onclick="filterProjects('vehicle-dynamics', this)">Vehicle Dynamics</button>
+      <button class="filter-btn" onclick="filterProjects('control', this)">Control Systems</button>
+      <button class="filter-btn" onclick="filterProjects('adams', this)">Adams/Car</button>
+      <button class="filter-btn" onclick="filterProjects('python', this)">Python</button>
+    </div>
+  </div>
+
+  <!-- Grid -->
+  <div style="background: var(--line); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 0;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 2px; padding: 2px 64px; max-width: 1280px; margin: 0 auto;" id="projectsGrid">
+
+      <!-- ── PROJECT 1 ── -->
+      <div class="project-card" data-category="vehicle-dynamics control python">
+        <div class="card-status"><div class="status-dot active"></div><span style="color:var(--green); font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.15em;">In Progress</span></div>
+        <div class="card-num">P — 001</div>
+        <div class="card-title">Active Suspension System — Full Simulation Study</div>
+        <div class="card-desc">
+          9-module simulation project covering the complete active suspension design process: from 2-DOF quarter-car passive baseline through LQR, H∞, and MPC control strategies, up to full 7-DOF vehicle dynamics and Adams/Car co-simulation.
+        </div>
+        <div class="card-tags">
+          <span class="card-tag highlight">MATLAB</span>
+          <span class="card-tag highlight">Simulink</span>
+          <span class="card-tag highlight">Python</span>
+          <span class="card-tag highlight">Adams/Car</span>
+          <span class="card-tag">LQR</span>
+          <span class="card-tag">H∞</span>
+          <span class="card-tag">MPC</span>
+          <span class="card-tag">Pacejka</span>
+          <span class="card-tag">ISO 8608</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-links">
+            <a href="#" class="card-link">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a href="#" class="card-link">↗ Details</a>
+          </div>
+          <span class="card-domain">Vehicle Dynamics</span>
+        </div>
+      </div>
+
+      <!-- ── PROJECT 2 ── -->
+      <div class="project-card" data-category="adams vehicle-dynamics">
+        <div class="card-status"><div class="status-dot planned"></div><span style="color:var(--gold); font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.15em;">Planned</span></div>
+        <div class="card-num">P — 002</div>
+        <div class="card-title">Adams/Car Suspension K&C Analysis — SLA & Multilink</div>
+        <div class="card-desc">
+          Full kinematics and compliance study of short-long arm (SLA) and multilink suspension geometries in Adams/Car. Covers bump steer, camber gain, roll steer, compliance channels, and hardpoint sensitivity waterfall analysis.
+        </div>
+        <div class="card-tags">
+          <span class="card-tag highlight">Adams/Car</span>
+          <span class="card-tag">K&C Analysis</span>
+          <span class="card-tag">Bump Steer</span>
+          <span class="card-tag">Camber Gain</span>
+          <span class="card-tag">Bushing</span>
+          <span class="card-tag">Sensitivity</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-links">
+            <a href="#" class="card-link">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a href="#" class="card-link">↗ Details</a>
+          </div>
+          <span class="card-domain">Suspension Eng.</span>
+        </div>
+      </div>
+
+      <!-- ── PROJECT 3: PLACEHOLDER ── -->
+      <div class="project-card" data-category="control python">
+        <div class="card-status"><div class="status-dot planned"></div><span style="color:var(--gold); font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.15em;">Planned</span></div>
+        <div class="card-num">P — 003</div>
+        <div class="card-title">Vehicle CoG Determination — Tilt Test & Wheel-Lift Methods</div>
+        <div class="card-desc">
+          Complete centre of gravity determination workflow for a passenger vehicle: longitudinal, lateral, and vertical CoG position using tilt test and wheel-lift methods. Full hand-calculation replicated in Python with parametric sensitivity study.
+        </div>
+        <div class="card-tags">
+          <span class="card-tag highlight">Python</span>
+          <span class="card-tag">CoG Analysis</span>
+          <span class="card-tag">Tilt Test</span>
+          <span class="card-tag">Mass Properties</span>
+          <span class="card-tag">Vehicle Statics</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-links">
+            <a href="#" class="card-link">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a href="#" class="card-link">↗ Details</a>
+          </div>
+          <span class="card-domain">Vehicle Statics</span>
+        </div>
+      </div>
+
+      <!-- ── COMING SOON CARDS ── -->
+      <div class="project-card" data-category="all" style="opacity:0.4; border: 1px dashed var(--line2); min-height:280px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:12px;">
+        <div style="font-size:28px;">＋</div>
+        <div style="font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.2em; color:var(--dim); text-transform:uppercase;">Next Project<br>Coming Soon</div>
+        <div style="font-family:'DM Mono',monospace; font-size:9px; color:var(--dim); letter-spacing:0.1em;">Updated as work progresses</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ STACK ══════════════ -->
+<section id="stack">
+  <div class="section-eyebrow">Toolchain</div>
+  <div class="section-title">Software & tools.</div>
+
+  <div class="stack-grid reveal">
+    <div class="stack-item">
+      <div class="stack-icon">📐</div>
+      <div class="stack-name">Adams/Car</div>
+      <div class="stack-role">Multi-body suspension K&C, full vehicle simulation, co-simulation</div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-icon">〽️</div>
+      <div class="stack-name">MATLAB / Simulink</div>
+      <div class="stack-role">State-space modelling, LQR/LQG, H∞, MPC, block-diagram simulation</div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-icon">🐍</div>
+      <div class="stack-name">Python</div>
+      <div class="stack-role">scipy, numpy, python-control, do-mpc, matplotlib, Jupyter</div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-icon">📊</div>
+      <div class="stack-name">Microsoft Excel</div>
+      <div class="stack-role">Parametric studies, KPI tables, sensitivity analysis</div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-icon">🔧</div>
+      <div class="stack-name">SolidWorks / Fusion 360</div>
+      <div class="stack-role">CAD, 3D modelling, mechanism design</div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-icon">📓</div>
+      <div class="stack-name">Jupyter Notebook</div>
+      <div class="stack-role">Reproducible engineering analysis documents</div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-icon">⚙️</div>
+      <div class="stack-name">Git / GitHub</div>
+      <div class="stack-role">Version control, project hosting, portfolio management</div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-icon">📄</div>
+      <div class="stack-name">LaTeX</div>
+      <div class="stack-role">Technical report writing, equations, publication formatting</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<div class="contact-section" id="contact">
+  <div class="section-eyebrow" style="display:inline-block;">Open to opportunities</div>
+  <div class="contact-title">Let's work<br><em>together.</em></div>
+  <p class="contact-sub">
+    Looking for internship, graduate, or junior engineer roles in functional safety, ADAS, HIL testing, vehicle dynamics, suspension development, or simulation engineering.
+  </p>
+  <div class="contact-links">
+    <a href="mailto:your@email.com" class="btn-primary">imkritagyanagr@gmail.com</a>
+    <a href="https://linkedin.com/in/yourprofile" target="_blank" class="btn-ghost">LinkedIn ↗</a>
+    <a href="https://github.com/KRITAGYAN" target="_blank" class="btn-ghost">GitHub ↗</a>
+  </div>
+</div>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-copy">© 2025 Kritagya Nagar · Built with GitHub Pages</div>
+  <div class="footer-right">Functional safety, ADAS, HIL testing, Vehicle Dynamics · Simulation · Control Systems</div>
+</footer>
+
+<!-- ══════════════ SCRIPTS ══════════════ -->
+<script>
+/* Custom cursor */
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animCursor() {
+  cursor.style.left = mx + 'px';
+  cursor.style.top  = my + 'px';
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+
+/* Scroll reveal */
+const revealEls = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+revealEls.forEach(el => obs.observe(el));
+
+/* Project filter */
+function filterProjects(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.project-card').forEach(card => {
+    const cats = card.dataset.category || 'all';
+    if (cat === 'all' || cats.includes(cat)) {
+      card.style.display = 'flex';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+</script>
+</body>
+</html>
